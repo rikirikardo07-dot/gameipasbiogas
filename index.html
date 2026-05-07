@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioMaster - Edukasi Biogas SMK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0fdf4;
+            overflow-x: hidden;
+            color: #1a2e1a;
+        }
+
+        .tank-liquid { transition: height 1s ease-in-out, background-color 0.5s; }
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: rise 3s infinite ease-in;
+            opacity: 0;
+        }
+        @keyframes rise {
+            0% { bottom: 10%; opacity: 0; transform: translateX(0); }
+            50% { opacity: 1; }
+            100% { bottom: 80%; opacity: 0; transform: translateX(20px); }
+        }
+        .shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+        .hidden-screen { display: none; }
+        .menu-card:hover { transform: translateY(-5px); transition: 0.3s; }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            margin: 0 auto 2rem;
+            border: 4px solid white;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex flex-col min-h-screen">
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="https://github.com/rikirikardo07-dot/musikgameku/raw/refs/heads/main/Square_Root_Rally.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. Screen: Main Menu -->
+    <div id="screen-menu" class="max-w-4xl mx-auto w-full text-center mt-6">
+        <h1 class="text-5xl font-bold text-green-700 mb-2 italic">BIOMASTER 🌿</h1>
+        <p class="text-green-600 mb-8 font-medium">Media Pembelajaran Energi Terbarukan SMK Kelas X</p>
+        
+        <!-- Gambar Banner -->
+        <div class="px-4">
+            <img src="https://i.imgur.com/vHqR8zS.jpeg" alt="Banner BioMaster" class="hero-image">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div onclick="showScreen('screen-tujuan')" class="menu-card bg-white p-8 rounded-3xl shadow-xl cursor-pointer border-b-8 border-blue-500">
+                <div class="text-5xl mb-4">🎯</div>
+                <h3 class="text-xl font-bold">Tujuan</h3>
+                <p class="text-sm text-gray-500">Apa yang akan kita pelajari?</p>
+            </div>
+            <div onclick="showScreen('screen-login')" class="menu-card bg-white p-8 rounded-3xl shadow-xl cursor-pointer border-b-8 border-green-500">
+                <div class="text-5xl mb-4">🎮</div>
+                <h3 class="text-xl font-bold">Gim Seru</h3>
+                <p class="text-sm text-gray-500">Simulasi Produksi Biogas</p>
+            </div>
+            <div onclick="showScreen('screen-kuis')" class="menu-card bg-white p-8 rounded-3xl shadow-xl cursor-pointer border-b-8 border-orange-500">
+                <div class="text-5xl mb-4">📝</div>
+                <h3 class="text-xl font-bold">Latihan</h3>
+                <p class="text-sm text-gray-500">Uji pemahaman teorimu</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Screen: Tujuan Pembelajaran -->
+    <div id="screen-tujuan" class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl p-8 hidden-screen">
+        <h2 class="text-3xl font-bold text-blue-700 mb-6 flex items-center gap-2">
+            <button onclick="showScreen('screen-menu')" class="text-lg bg-gray-100 p-2 rounded-full hover:bg-gray-200">⬅️</button>
+            Tujuan Pembelajaran
+        </h2>
+        <div class="space-y-4 text-gray-700 leading-relaxed">
+            <div class="bg-blue-50 p-4 rounded-xl border-l-4 border-blue-500">
+                <p class="font-semibold">Setelah mempelajari materi ini, siswa diharapkan mampu:</p>
+            </div>
+            <ul class="list-disc ml-6 space-y-2">
+                <li>Memahami prinsip dasar pembentukan biogas melalui proses fermentasi anaerob.</li>
+                <li>Menganalisis komposisi bahan baku (karbon dan nitrogen) yang ideal untuk produksi biogas.</li>
+                <li>Mengidentifikasi komponen utama dalam instalasi unit biogas (Digester, Gas Holder, Slurry).</li>
+                <li>Menjelaskan manfaat biogas sebagai energi alternatif ramah lingkungan.</li>
+            </ul>
+            <div class="mt-6 p-4 bg-green-50 rounded-xl">
+                <p class="text-sm italic text-green-700">"Biogas bukan sekadar gas, tapi solusi limbah menjadi energi."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Screen: Latihan Soal -->
+    <div id="screen-kuis" class="max-w-2xl mx-auto bg-white rounded-3xl shadow-2xl p-8 hidden-screen">
+        <h2 class="text-3xl font-bold text-orange-700 mb-6 flex items-center gap-2">
+            <button onclick="showScreen('screen-menu')" class="text-lg bg-gray-100 p-2 rounded-full hover:bg-gray-200">⬅️</button>
+            Latihan Soal
+        </h2>
+        <div id="quiz-container">
+            <!-- Question 1 -->
+            <div id="q1" class="quiz-step">
+                <p class="text-lg font-bold mb-4">1. Proses pembentukan biogas terjadi tanpa adanya oksigen, yang disebut proses...</p>
+                <div class="grid gap-3">
+                    <button onclick="checkQuiz(1, true)" class="w-full text-left p-4 rounded-xl border-2 hover:bg-orange-50 transition font-medium">A. Anaerob</button>
+                    <button onclick="checkQuiz(1, false)" class="w-full text-left p-4 rounded-xl border-2 hover:bg-orange-50 transition font-medium">B. Aerob</button>
+                    <button onclick="checkQuiz(1, false)" class="w-full text-left p-4 rounded-xl border-2 hover:bg-orange-50 transition font-medium">C. Oksidasi</button>
+                </div>
+            </div>
+            <!-- Results hidden initially -->
+            <div id="quiz-result" class="hidden text-center p-6">
+                <div class="text-6xl mb-4">🎉</div>
+                <h3 class="text-2xl font-bold">Latihan Selesai!</h3>
+                <p id="quiz-score-text" class="text-gray-600 my-4 text-xl"></p>
+                <button onclick="showScreen('screen-menu')" class="bg-orange-500 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-orange-600 transition">Kembali ke Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Screen: Login Game -->
+    <div id="screen-login" class="max-w-md mx-auto bg-white rounded-3xl shadow-2xl p-8 border-4 border-green-200 hidden-screen">
+        <div class="text-center mb-8">
+            <button onclick="showScreen('screen-menu')" class="float-left bg-gray-100 p-2 rounded-full hover:bg-gray-200">⬅️</button>
+            <h1 class="text-3xl font-bold text-green-600 italic">SIAP BERMAIN?</h1>
+            <p class="text-gray-500">Identitas Teknisi</p>
+        </div>
+        <div class="space-y-4">
+            <input type="text" id="input-nama" placeholder="Nama Lengkap" class="w-full p-3 rounded-xl border-2 border-gray-100 outline-none focus:border-green-500">
+            <input type="text" id="input-kelas" placeholder="Kelas (X TKR, X TBSM, dll)" class="w-full p-3 rounded-xl border-2 border-gray-100 outline-none focus:border-green-500">
+            <button onclick="startGame()" class="w-full bg-green-600 text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:bg-green-700 transition">GASKEUN! 🚀</button>
+        </div>
+    </div>
+
+    <!-- 5. Screen: Game Main -->
+    <div id="screen-game" class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-green-200 hidden-screen">
+        <div class="bg-green-600 p-4 text-white flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold italic">BIOMASTER 🌿</h1>
+                <p id="player-display" class="text-[10px] text-green-100"></p>
+            </div>
+            <div class="flex gap-4 items-center">
+                <div class="bg-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-400">⏱️ <span id="timer-display">00:00</span></div>
+                <div class="bg-yellow-500 px-3 py-1 rounded-full text-xs font-bold text-yellow-900 border border-yellow-300">⭐ <span id="score-display">0</span></div>
+                <button onclick="toggleMusic()" id="btn-music" class="bg-green-500 p-2 rounded-lg text-[10px]">🔊 On</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
+            <div class="space-y-4">
+                <div class="bg-green-50 p-4 rounded-2xl border-2 border-green-100">
+                    <h2 class="font-bold text-green-800 mb-2 text-sm">📦 Bahan Baku</h2>
+                    <div class="grid grid-cols-1 gap-2 text-xs">
+                        <button onclick="addMaterial('kotoran', 20)" class="bg-amber-100 p-2 rounded-xl border border-amber-300 flex justify-between hover:bg-amber-200 transition"><span>💩 Kotoran</span><b>+20%</b></button>
+                        <button onclick="addMaterial('limbah', 15)" class="bg-green-100 p-2 rounded-xl border border-green-300 flex justify-between hover:bg-green-200 transition"><span>🥬 Sayur</span><b>+15%</b></button>
+                        <button onclick="addMaterial('air', 10)" class="bg-blue-100 p-2 rounded-xl border border-blue-300 flex justify-between hover:bg-blue-200 transition"><span>💧 Air</span><b>+10%</b></button>
+                    </div>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-2xl border-2 border-blue-100">
+                    <h2 class="font-bold text-blue-800 mb-2 text-xs">📊 Status</h2>
+                    <div class="space-y-2 text-[10px]">
+                        <div class="flex justify-between"><span>Isi Tangki:</span><span id="label-fill" class="font-bold">0%</span></div>
+                        <div class="w-full bg-gray-200 h-1 rounded-full overflow-hidden"><div id="bar-fill" class="bg-blue-500 h-full transition-all duration-500" style="width: 0%"></div></div>
+                        <div class="flex justify-between pt-1"><span>Gas Metana:</span><span id="label-gas" class="font-bold">0%</span></div>
+                        <div class="w-full bg-gray-200 h-1 rounded-full overflow-hidden"><div id="bar-gas" class="bg-purple-500 h-full transition-all duration-500" style="width: 0%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 flex flex-col items-center justify-center bg-slate-50 rounded-2xl p-6 relative min-h-[350px]">
+                <div id="digester-body" class="relative w-56 h-72 border-4 border-gray-400 rounded-t-full rounded-b-3xl bg-gray-100 flex items-end overflow-hidden shadow-inner">
+                    <div id="gas-area" class="absolute top-0 w-full bg-purple-100 opacity-0 transition-opacity duration-1000" style="height: 40%"><div id="bubbles-container"></div></div>
+                    <div id="liquid-fill" class="tank-liquid w-full bg-amber-800" style="height: 0%"></div>
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none text-gray-400 font-bold opacity-20 text-2xl uppercase">Anaerob Tank</div>
+                </div>
+                <div class="mt-6 flex gap-3">
+                    <button onclick="processFermentation()" id="btn-fermentasi" class="bg-orange-500 text-white px-5 py-2 rounded-full font-bold shadow hover:bg-orange-600 disabled:opacity-50">🔥 Proses</button>
+                    <button onclick="useGas()" id="btn-use" class="bg-blue-600 text-white px-5 py-2 rounded-full font-bold shadow opacity-0 transition hover:bg-blue-700">🍳 Nyalakan</button>
+                </div>
+                <div id="flame-box" class="absolute top-5 right-5 opacity-0 text-center transition-all duration-500">
+                    <div class="text-4xl">🔥</div><p class="text-[10px] font-bold text-orange-600 uppercase">Blue Flame!</p>
+                </div>
+            </div>
+        </div>
+        <div id="message-box" class="bg-gray-100 p-3 text-center border-t text-sm min-h-[60px] flex items-center justify-center">
+            <p id="message-text" class="font-medium text-gray-600">Isi tangki sampai 100% dengan campuran yang pas!</p>
+        </div>
+    </div>
+
+    <!-- 6. Screen: Dashboard Akhir -->
+    <div id="screen-dashboard" class="max-w-2xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-blue-200 hidden-screen mt-5">
+        <div class="bg-blue-600 p-6 text-white text-center"><h2 class="text-2xl font-bold">LAPORAN PRAKTIKUM 📋</h2></div>
+        <div class="p-8 grid grid-cols-2 gap-4">
+            <div class="p-3 bg-gray-50 rounded-lg"><p class="text-xs text-gray-400">TEKNISI</p><p id="dash-nama" class="font-bold text-lg">-</p></div>
+            <div class="p-3 bg-gray-50 rounded-lg"><p class="text-xs text-gray-400">KELAS</p><p id="dash-kelas" class="font-bold text-lg">-</p></div>
+            <div class="p-3 bg-yellow-50 rounded-lg"><p class="text-xs text-yellow-600">SKOR</p><p id="dash-score" class="font-bold text-3xl">-</p></div>
+            <div class="p-3 bg-blue-50 rounded-lg"><p class="text-xs text-blue-600">WAKTU</p><p id="dash-time" class="font-bold text-lg">-</p></div>
+            <div id="dash-evaluasi" class="col-span-2 p-4 bg-green-50 border border-green-100 rounded-lg text-sm italic text-green-800 leading-relaxed">-</div>
+            <button onclick="showScreen('screen-menu')" class="col-span-2 bg-green-600 text-white py-4 rounded-xl font-bold shadow-lg hover:bg-green-700 transition">KEMBALI KE MENU UTAMA</button>
+        </div>
+    </div>
+
+    <!-- Footer Copyright -->
+    <footer class="mt-auto py-6 text-center text-gray-400 text-sm font-medium">
+        &copy; 2024 BioMaster | Developed by <span class="text-green-600 font-bold">@rikirikardo07</span>
+    </footer>
+
+    <script>
+        let fillLevel = 0, gasLevel = 0, score = 0, seconds = 0;
+        let contents = { kotoran: 0, limbah: 0, air: 0 };
+        let isProcessing = false, musicPlaying = false, timerInterval;
+        let userData = { nama: "", kelas: "" };
+        let quizScore = 0;
+
+        function showScreen(screenId) {
+            document.querySelectorAll('[id^="screen-"]').forEach(s => s.classList.add('hidden-screen'));
+            document.getElementById(screenId).classList.remove('hidden-screen');
+            if(screenId === 'screen-menu') stopGame();
+        }
+
+        // Logic Game
+        function startGame() {
+            const n = document.getElementById('input-nama').value;
+            const k = document.getElementById('input-kelas').value;
+            if(!n || !k) return alert("Isi nama dan kelas!");
+            userData = { nama: n, kelas: k };
+            showScreen('screen-game');
+            document.getElementById('player-display').innerText = `${n} | ${k}`;
+            resetGameState();
+            startTimer();
+            if(!musicPlaying) toggleMusic();
+        }
+
+        function resetGameState() {
+            fillLevel = 0; gasLevel = 0; score = 0; seconds = 0;
+            contents = { kotoran: 0, limbah: 0, air: 0 };
+            document.getElementById('flame-box').style.opacity = "0";
+            document.getElementById('btn-use').style.opacity = "0";
+            document.getElementById('gas-area').style.opacity = "0";
+            document.getElementById('message-text').innerText = "Isi tangki sampai 100% dengan campuran yang pas!";
+            updateUI();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                seconds++;
+                const m = Math.floor(seconds/60), s = seconds%60;
+                document.getElementById('timer-display').innerText = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+            }, 1000);
+        }
+
+        function stopGame() {
+            clearInterval(timerInterval);
+            const m = document.getElementById('bg-music');
+            m.pause();
+            musicPlaying = false;
+        }
+
+        function toggleMusic() {
+            const m = document.getElementById('bg-music');
+            if(musicPlaying) { m.pause(); document.getElementById('btn-music').innerText = "🔇 Off"; }
+            else { m.play(); document.getElementById('btn-music').innerText = "🔊 On"; }
+            musicPlaying = !musicPlaying;
+        }
+
+        function addMaterial(type, amt) {
+            if(isProcessing || fillLevel + amt > 100) return;
+            fillLevel += amt; contents[type] += amt; score += 5;
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('liquid-fill').style.height = fillLevel + '%';
+            document.getElementById('bar-fill').style.width = fillLevel + '%';
+            document.getElementById('label-fill').innerText = fillLevel + '%';
+            document.getElementById('bar-gas').style.width = gasLevel + '%';
+            document.getElementById('label-gas').innerText = gasLevel + '%';
+            document.getElementById('score-display').innerText = score;
+            document.getElementById('btn-fermentasi').disabled = (fillLevel < 60 || isProcessing);
+            
+            const color = contents.air > (contents.kotoran + contents.limbah) ? '#60a5fa' : '#92400e';
+            document.getElementById('liquid-fill').style.backgroundColor = color;
+        }
+
+        function processFermentation() {
+            isProcessing = true;
+            document.getElementById('digester-body').classList.add('shake');
+            document.getElementById('gas-area').style.opacity = "0.6";
+            document.getElementById('message-text').innerText = "Bakteri sedang beraksi dalam kondisi anaerob...";
+            
+            let t = setInterval(() => {
+                if(gasLevel < 100) { gasLevel += 4; updateUI(); }
+                else { 
+                    clearInterval(t); isProcessing = false; 
+                    document.getElementById('digester-body').classList.remove('shake');
+                    document.getElementById('btn-use').style.opacity = "1";
+                    document.getElementById('message-text').innerText = "Gas metana berhasil terbentuk! Coba nyalakan kompor.";
+                    calculateScore();
+                }
+            }, 80);
+        }
+
+        function calculateScore() {
+            const ratio = contents.air / fillLevel;
+            if(ratio >= 0.45 && ratio <= 0.55) score += 500;
+            else score += 150;
+            score += Math.max(0, 500 - (seconds * 2));
+            updateUI();
+        }
+
+        function useGas() {
+            document.getElementById('flame-box').style.opacity = "1";
+            clearInterval(timerInterval);
+            setTimeout(showDashboard, 2000);
+        }
+
+        function showDashboard() {
+            showScreen('screen-dashboard');
+            document.getElementById('dash-nama').innerText = userData.nama;
+            document.getElementById('dash-kelas').innerText = userData.kelas;
+            document.getElementById('dash-score').innerText = score;
+            document.getElementById('dash-time').innerText = document.getElementById('timer-display').innerText;
+            
+            const ratio = contents.air / fillLevel;
+            let msg = ratio >= 0.45 && ratio <= 0.55 ? 
+                "Sempurna! Kamu adalah Ahli Biogas. Campuran 1:1 menjaga pH dan lingkungan hidup bakteri methanogen tetap stabil. Efisiensi tinggi!" : 
+                "Gas menyala, tapi tekanan rendah. Terlalu banyak air atau bahan padat membuat populasi bakteri tidak maksimal. Coba lagi dengan rasio yang lebih seimbang!";
+            document.getElementById('dash-evaluasi').innerText = msg;
+        }
+
+        // Quiz Logic
+        function checkQuiz(qNum, isCorrect) {
+            if(isCorrect) quizScore += 100;
+            document.getElementById('q'+qNum).classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('quiz-score-text').innerText = `Skor Latihan: ${quizScore}/100`;
+        }
+    </script>
+</body>
+</html>
